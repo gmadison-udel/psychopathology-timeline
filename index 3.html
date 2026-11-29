@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102638">
+<title>How Did We Get Here? | PSYC 380</title>
+<style>
+:root{
+  --navy:#102638;
+  --ink:#203241;
+  --muted:#627687;
+  --paper:#f6f8fa;
+  --pink:#a65375;
+  --blue:#247b99;
+  --border:#dbe3e9;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+a{color:#0a6c88}
+a:focus-visible,button:focus-visible{outline:3px solid #e7a53b;outline-offset:3px}
+header{
+  background:radial-gradient(circle at 78% 15%,#2c5065,transparent 40%),var(--navy);
+  color:white;
+  padding:48px max(22px,calc((100vw - 1100px)/2)) 38px;
+}
+.eyebrow{
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  font-weight:750;
+  font-size:.74rem;
+  color:#b3cddd;
+}
+.eyebrow b{color:#fff}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(2.25rem,5vw,4.1rem);
+  line-height:1.09;
+  letter-spacing:-.03em;
+  font-weight:500;
+  margin:14px 0;
+}
+header p{
+  max-width:730px;
+  color:#d2e2e9;
+  margin:10px 0 18px;
+  font-size:1.08rem;
+}
+.pill{
+  display:inline-block;
+  border:1px solid #7594a7;
+  border-radius:25px;
+  padding:4px 12px;
+  font-size:.82rem;
+  color:#e0edf4;
+}
+main{max-width:1140px;margin:auto;padding:28px 20px 65px}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch;margin-bottom:20px}
+.panel{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 5px 20px #15293808;
+}
+.panel h2{font-family:Georgia,serif;letter-spacing:-.02em;font-size:1.65rem;margin:0 0 10px}
+.panel p{margin:8px 0}
+.quote{font-family:Georgia,serif;font-size:1.27rem;line-height:1.5;color:#28485a}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.layout-head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.legend{display:flex;gap:10px;flex-wrap:wrap}
+.legend span{font-size:.82rem;display:flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.social{background:var(--pink)}
+.clinical{background:var(--blue)}
+.timeline-frame{padding:27px 24px 20px;overflow-x:auto}
+.timeline{min-width:1960px;position:relative;height:350px}
+.lane{height:132px;position:absolute;left:0;right:0;border-radius:12px}
+.lane.top{top:0;background:#f8eff3;border:1px solid #ead2de}
+.lane.bottom{bottom:0;background:#edf6f8;border:1px solid #cae2e8}
+.lane-label{position:absolute;top:12px;left:13px;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.top .lane-label{color:#85425e}
+.bottom .lane-label{color:#175f78}
+.axis{position:absolute;top:174px;left:5%;right:5%;height:2px;background:#9daeb9}
+.axis:before,.axis:after{content:"";position:absolute;top:-4px;width:10px;height:10px;background:#9daeb9;border-radius:50%}
+.axis:before{left:0}
+.axis:after{right:0}
+.node{
+  position:absolute;
+  transform:translateX(-50%);
+  width:148px;
+  border:1px solid currentColor;
+  background:white;
+  border-radius:10px;
+  padding:9px 8px;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:0 3px 9px #09293c12;
+  line-height:1.22;
+  transition:transform .18s,box-shadow .18s;
+  min-height:66px;
+}
+.node:hover,.node.active{transform:translateX(-50%) translateY(-4px);box-shadow:0 8px 18px #09293c25}
+.node .year{display:block;font-size:.79rem;font-weight:850;margin-bottom:4px}
+.node .name{font-size:.78rem;color:#263b4a;font-weight:650}
+.node.pink{color:var(--pink)}
+.node.blue{color:var(--blue)}
+.node.selected{outline:3px solid #f1c46a;outline-offset:2px}
+.trackpin{position:absolute;transform:translateX(-50%);width:2px;background:currentColor;opacity:.4}
+.top .trackpin{bottom:-12px;height:12px}
+.bottom .trackpin{top:-12px;height:12px}
+.timeline-years{position:absolute;top:184px;left:0;width:100%;pointer-events:none;font-size:.8rem;color:#546b7c;font-weight:700}.timeline-years span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.timeline-note{margin:14px 0 0;font-size:.86rem;color:#637684}
+.timeline-note strong{color:#394f60}
+.detail{margin-top:20px;border-top:5px solid var(--blue)}
+.detail.pink{border-color:var(--pink)}
+.detail.dual{border-image:linear-gradient(90deg,var(--pink),var(--blue)) 1}
+.detail-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kicker{font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#637586}
+.event-title{font-family:Georgia,serif;font-size:clamp(1.7rem,3vw,2.2rem);margin:4px 0 8px;line-height:1.2}
+.tag{display:inline-block;border-radius:15px;padding:3px 9px;background:#edf3f6;font-size:.77rem;font-weight:700;margin-bottom:6px}
+.detail p{max-width:880px}
+.question{background:#f0f5f8;border-left:3px solid #749ab0;padding:13px 17px;margin:17px 0;border-radius:0 8px 8px 0}
+.navbuttons{display:flex;gap:8px}
+.btn{border:1px solid #b4c6d0;border-radius:9px;background:white;color:#17394b;padding:8px 14px;cursor:pointer;font-weight:750}
+.btn:hover{background:#e9f2f6}
+.btn.primary{background:#173f55;color:white;border-color:#173f55}
+.btn.primary:hover{background:#265d78}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.future-definitions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}
+.future-definitions[hidden]{display:none}
+.future-definitions>div{padding:14px;background:#edf5f8;border:1px solid #d2e5ec;border-radius:10px}
+.future-definitions strong{font-size:.9rem;color:#17465d}
+.future-definitions p{margin:6px 0 0;font-size:.88rem}
+@media(max-width:690px){.future-definitions{grid-template-columns:1fr}}
+.sources{margin-top:25px}
+.sources ol{padding-left:22px}
+.sources li{margin:8px 0}
+.next{margin-top:22px;background:#eaf2f5;border:1px solid #cbdce5;border-radius:15px;padding:22px}
+.next h2{margin:0 0 5px;font-family:Georgia,serif}
+.next p{margin:5px 0 12px}
+footer{font-size:.78rem;color:#70808c;text-align:center;padding-bottom:26px}
+@media(max-width:690px){
+  .intro{grid-template-columns:1fr}
+  header{padding:35px 22px}
+  .panel{padding:19px}
+  .timeline-frame{padding:18px 12px}
+  .detail-top{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow"><b>PSYC 380</b> / Psychopathology · Independent learning</div>
+  <h1>How Did We Get Here?</h1>
+  <p>Major turning points in psychiatric diagnosis, and the scientific, clinical, and social forces that shape diagnostic classification.</p>
+  <span class="pill">Explore at your own pace</span>
+</header>
+<main>
+  <section class="intro" aria-label="Instructions">
+    <div class="panel">
+      <h2>Your investigation</h2>
+      <p>Explore the milestones below in any order. Select a card to learn about the historical context and the concerns each change was intended to address.</p>
+    </div>
+    <div class="panel">
+      <div class="eyebrow" style="color:#728b9a">Guiding question</div>
+      <p class="quote">Who decides what counts as a mental disorder, and why do those decisions change?</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Interactive historical timeline">
+    <div class="layout-head">
+      <h2 style="margin:0">A changing diagnostic landscape</h2>
+      <div class="legend">
+        <span><i class="dot social"></i> Social, cultural, and political</span>
+        <span><i class="dot clinical"></i> Scientific, diagnostic, and clinical</span>
+      </div>
+    </div>
+
+    <div class="timeline-frame">
+      <div class="timeline" id="timeline">
+        <div class="lane top" id="social-lane"></div>
+        <div class="axis" aria-hidden="true"></div>
+        <div class="timeline-years" aria-hidden="true"><span>Early history</span><span>Mid-20th century</span><span>Recent developments</span><span>Looking ahead</span></div>
+        <div class="lane bottom" id="clinical-lane"></div>
+      </div>
+    </div>
+
+    <p class="timeline-note"><strong>How to read this:</strong> the tracks group the events by major influences. The spacing is for readability, not a proportional date scale. Some changes relate to both tracks.</p>
+
+    <article class="detail" id="detail" aria-live="polite" aria-atomic="true">
+      <div class="detail-top">
+        <div>
+          <div class="kicker" id="detail-kicker"></div>
+          <h3 class="event-title" id="detail-title"></h3>
+        </div>
+        <div class="navbuttons">
+          <button class="btn" id="prev" aria-label="Previous milestone">← Previous</button>
+          <button class="btn primary" id="next">Next →</button>
+        </div>
+      </div>
+      <span class="tag" id="detail-tag"></span>
+      <p id="detail-text"></p>
+      <div id="future-definitions" class="future-definitions" hidden>
+        <div><strong>HiTOP (Hierarchical Taxonomy of Psychopathology)</strong><p>Groups related symptoms into dimensions, such as internalizing problems, rather than treating every disorder as completely separate. Its goal is to describe patterns and severity more accurately.</p></div>
+        <div><strong>RDoC (Research Domain Criteria)</strong><p>A research framework from the National Institute of Mental Health that studies processes such as fear, reward, and cognition across diagnostic categories. RDoC is not a clinical diagnostic manual.</p></div>
+      </div>
+      <div class="question"><strong id="detail-impact-heading">What was this intended to address?</strong><div id="detail-impact"></div></div>
+      <div class="small" id="detail-source"></div>
+    </article>
+  </section>
+
+  <section class="next">
+    <h2>Ready to apply what you learned?</h2>
+    <p>Return to your Canvas module and complete <strong>History of Diagnosis: Knowledge Check</strong>.</p>
+    <p class="small muted">[PLACEHOLDER for Canvas Link]</p>
+  </section>
+
+  <section class="panel sources" aria-label="References" style="margin-top:22px">
+    <h2>Sources and further reading</h2>
+    <p class="small muted">This short timeline is an instructional overview, not a comprehensive history. Dates refer to DSM editions or major APA decisions, not necessarily the beginning of the underlying scientific or social developments.</p>
+    <ol>
+      <li><a href="https://www.psychiatry.org/psychiatrists/practice/dsm/about-dsm/history-of-the-dsm" target="_blank" rel="noopener noreferrer">American Psychiatric Association, History of the DSM</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4810039/" target="_blank" rel="noopener noreferrer">The Evolution of the Classification of Psychiatric Disorders</a></li>
+      <li><a href="https://psychiatryonline.org/doi/10.1176/appi.ajp-rj.2022.180103" target="_blank" rel="noopener noreferrer">History of Homosexuality in the DSM and Modern Psychiatry</a></li>
+      <li><a href="https://www.psychiatry.org/news-room/news-releases/apa-releases-diagnostic-and-statistical-manual-of/" target="_blank" rel="noopener noreferrer">APA, DSM-5-TR publication announcement</a></li>
+      <li><a href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/dsm-5-tr-fact-sheets" target="_blank" rel="noopener noreferrer">APA, DSM-5-TR fact sheets</a></li>
+      <li><a href="https://www.apa.org/about/apa/addressing-racism/historical-chronology" target="_blank" rel="noopener noreferrer">American Psychological Association, Psychology and the Belief in Racial Hierarchy: A Chronology</a> (supplemental reading on the history of psychology)</li>
+      <li><a href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/cultural-formulation" target="_blank" rel="noopener noreferrer">American Psychiatric Association, Cultural Formulation resources</a></li>
+      <li><a href="https://www.ucl.ac.uk/mathematical-physical-sciences/statistics-old/department-information/our-early-history" target="_blank" rel="noopener noreferrer">UCL, Our Early History: Statistics and Eugenics</a></li>
+      <li><a href="https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/about-rdoc" target="_blank" rel="noopener noreferrer">NIMH, About RDoC</a></li>
+      <li><a href="https://www.hitop-system.org/the-framework" target="_blank" rel="noopener noreferrer">HiTOP Consortium, The Framework</a></li>
+      <li><a href="https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc" target="_blank" rel="noopener noreferrer">NIMH, Research Domain Criteria (RDoC)</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12181037/" target="_blank" rel="noopener noreferrer">New Developments in Psychiatric Classification: A Transdiagnostic Approach</a></li>
+    </ol>
+  </section>
+</main>
+<footer>Educational prototype · PSYC 380: Psychopathology · All examples are for instruction.</footer>
+
+<script>
+const events = [
+  {
+    year:"Early 1900s",
+    short:"Eugenics and racism",
+    title:"Early 1900s: Psychology, eugenics, and racial hierarchy",
+    lane:"social",
+    x:7,
+    top:"30px",
+    text:"In the late 1800s and early 1900s, some psychologists and researchers helped promote eugenic ideas and claims of racial hierarchy. Psychological testing and research were sometimes used to support discriminatory immigration policies, segregation, and other harmful practices.",
+    impact:"Some statistical methods still taught today were shaped by researchers involved in eugenics. Francis Galton's work helped develop ideas about correlation and regression. Karl Pearson, a leading eugenicist, contributed to modern correlation and introduced the chi-square test. These methods now serve many purposes unrelated to eugenics; their history is not the same as their present use.",
+    didYouKnow:true,
+    source:5
+  },
+  {
+    year:"1952",
+    short:"DSM-I published",
+    title:"DSM-I: A shared classification system",
+    lane:"clinical",
+    x:16,
+    top:"30px",
+    text:"In 1952, the American Psychiatric Association published DSM-I. It provided an American psychiatric classification system and descriptions to support communication and record keeping. Psychiatric classification existed earlier, so DSM-I did not invent diagnosis.",
+    impact:"What was this intended to address? DSM-I brought diagnostic descriptions together in one reference to support more consistent communication and record keeping among mental health professionals.",
+    source:0
+  },
+  {
+    year:"1973",
+    short:"Homosexuality reclassified",
+    title:"Homosexuality and the boundaries of disorder",
+    lane:"social",
+    x:28,
+    top:"30px",
+    text:"In 1973, the APA voted to remove homosexuality as a diagnosis in itself from DSM-II. The decision survived a membership referendum in 1974. This change followed professional debate and sustained gay-rights activism. Narrower sexual-orientation-related diagnoses remained for years.",
+    impact:"What was this intended to address? Advocates and some psychiatrists challenged the classification of homosexuality itself as a disorder. They questioned whether same-sex attraction should be considered evidence of psychopathology.",
+    source:2
+  },
+  {
+    year:"1980",
+    short:"DSM-III criteria",
+    title:"DSM-III: More explicit diagnostic criteria",
+    lane:"clinical",
+    x:37,
+    top:"30px",
+    text:"DSM-III introduced more explicit diagnostic criteria and a more systematic approach to classification. Its approach sought to improve consistency among clinicians and researchers.",
+    impact:"What was this intended to address? DSM-III sought to reduce inconsistencies in how clinicians identified and described disorders by providing clearer diagnostic criteria.",
+    source:0
+  },
+  {
+    year:"1980",
+    short:"PTSD recognized",
+    title:"PTSD enters DSM-III",
+    lane:"social",
+    x:42,
+    top:"30px",
+    text:"Posttraumatic stress disorder appeared in DSM-III in 1980. Research and clinical experience with trauma survivors, together with advocacy and historical context, including the experiences of war veterans, helped change professional recognition of posttraumatic symptoms.",
+    impact:"What was this intended to address? Clinicians, researchers, and advocates sought greater recognition of persistent symptoms reported after traumatic experiences. The change reflected both clinical work and wider attention to trauma.",
+    source:1,
+    dual:true
+  },
+  {
+    year:"1994",
+    short:"Cultural formulation",
+    title:"DSM-IV: Cultural formulation",
+    lane:"clinical",
+    x:53,
+    top:"30px",
+    text:"DSM-IV included an Outline for Cultural Formulation. This encouraged clinicians to consider cultural identity, explanatory beliefs, stressors, supports, and the cultural context of the clinician-patient relationship during assessment.",
+    impact:"What was this intended to address? The cultural formulation was intended to help clinicians consider how culture and context shape symptom expression and diagnostic interpretation.",
+    source:6
+  },
+  {
+    year:"2013",
+    short:"Terminology shifts",
+    title:"DSM-5: Changes in diagnostic language",
+    lane:"social",
+    x:68,
+    top:"30px",
+    text:"DSM-5 adopted the terminology intellectual disability, replacing the earlier DSM term \"mental retardation\". It also changed gender identity disorder to gender dysphoria, placing diagnostic emphasis on clinically significant distress rather than identity itself.",
+    impact:"What was this intended to address? These changes responded to concerns about earlier terminology and how diagnostic concepts were framed. They included efforts to reduce stigmatizing language and clarify the focus of diagnosis.",
+    source:4
+  },
+  {
+    year:"2013",
+    short:"Autism spectrum",
+    title:"DSM-5: Autism spectrum reorganization",
+    lane:"clinical",
+    x:73,
+    top:"30px",
+    text:"DSM-5 consolidated several previously separate pervasive developmental disorder categories under autism spectrum disorder. This reframed the organization of related presentations while retaining diagnostic criteria and considerations of support needs.",
+    impact:"What was this intended to address? DSM-5 combined several related diagnostic categories to better represent autism as a spectrum of presentations rather than a set of separate subtypes.",
+    source:4
+  },
+  {
+    year:"2021",
+    short:"Racism acknowledged",
+    title:"2021: Professional organizations address historical racism",
+    lane:"social",
+    x:85,
+    top:"30px",
+    text:"In 2021, major professional organizations in psychology and psychiatry publicly acknowledged their historical roles in racism and discrimination. These statements called attention to harms linked to research, training, clinical practice, and institutional policies.",
+    impact:"What was this intended to address? These acknowledgments were intended to recognize historical harms and encourage change in how the professions approach equity, inclusion, and accountability.",
+    source:5
+  },
+  {
+    year:"2022",
+    short:"DSM-5-TR updates",
+    title:"DSM-5-TR: Revision and new diagnoses",
+    lane:"clinical",
+    x:86,
+    top:"30px",
+    text:"DSM-5-TR was published in 2022. It updated diagnostic text and introduced prolonged grief disorder, among other revisions and coding changes. The addition also illustrates why debates about distinguishing expected human experiences from clinical conditions matter.",
+    impact:"What was this intended to address? The revision updated diagnostic descriptions and added prolonged grief disorder to identify a pattern of persistent, impairing grief symptoms that clinicians and researchers had been studying.",
+    source:3
+  },
+  {
+    year:"Looking ahead",
+    short:"Rethinking diagnosis",
+    title:"Where are we going? Rethinking psychiatric diagnosis",
+    lane:"clinical",
+    x:95,
+    top:"30px",
+    text:"Today, clinicians mainly use DSM and ICD diagnostic categories to identify and document disorders. In the United States, insurance billing relies on ICD diagnosis codes. Yet people with the same diagnosis may have very different symptoms, and symptoms often overlap across diagnoses. Researchers are exploring ways to describe these differences more precisely. ICD-11's dimensional approach to personality disorders is one example of change already entering formal classification.",
+    impact:"Replacing or substantially changing categorical diagnosis would affect more than the manuals. It could require changes to billing and insurance rules, electronic health records, clinician training, research standards, and decisions about who qualifies for care. Researchers are also debating whether dimensional approaches improve treatment decisions and outcomes. The future may involve combining categories with dimensional information rather than eliminating categories entirely.",
+    source:8,
+    future:true
+  }
+]
+
+const sourceURLs = [
+  "https://www.psychiatry.org/psychiatrists/practice/dsm/about-dsm/history-of-the-dsm",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4810039/",
+  "https://psychiatryonline.org/doi/10.1176/appi.ajp-rj.2022.180103",
+  "https://www.psychiatry.org/news-room/news-releases/apa-releases-diagnostic-and-statistical-manual-of/",
+  "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/dsm-5-tr-fact-sheets",
+  "https://www.apa.org/about/apa/addressing-racism/historical-chronology",
+  "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/cultural-formulation",
+  "https://www.hitop-system.org/the-framework",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12181037/"
+];
+
+let current = 0;
+const socialLane = document.getElementById("social-lane");
+const clinicalLane = document.getElementById("clinical-lane");
+
+for (const [i, event] of events.entries()) {
+  const lane = event.lane === "social" ? socialLane : clinicalLane;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `node ${event.lane === "social" ? "pink" : "blue"}`;
+  button.style.left = event.x + "%";
+  button.style.top = event.top;
+  button.dataset.index = i;
+  button.setAttribute("aria-label", `${event.year}: ${event.title}`);
+  button.innerHTML = `<span class="year">${event.year}</span><span class="name">${event.short}</span>`;
+  button.addEventListener("click", () => selectEvent(i, true));
+
+  const pin = document.createElement("div");
+  pin.className = "trackpin";
+  pin.style.left = event.x + "%";
+
+  lane.appendChild(button);
+  lane.appendChild(pin);
+}
+
+function selectEvent(i, scrollToDetail) {
+  current = i;
+  const e = events[i];
+  const detail = document.getElementById("detail");
+
+  document.querySelectorAll(".node").forEach(node => {
+    const active = Number(node.dataset.index) === i;
+    node.classList.toggle("selected", active);
+    node.setAttribute("aria-pressed", String(active));
+  });
+
+  if (e.dual) {
+    detail.className = "detail dual";
+  } else if (e.lane === "social") {
+    detail.className = "detail pink";
+  } else {
+    detail.className = "detail";
+  }
+
+  document.getElementById("detail-kicker").textContent = `Milestone ${i + 1} of ${events.length} · ${e.year}`;
+  document.getElementById("detail-title").textContent = e.title;
+  document.getElementById("detail-tag").textContent = e.lane === "social"
+    ? "Social, cultural, and political"
+    : "Scientific, diagnostic, and clinical";
+  document.getElementById("detail-text").textContent = e.text;
+  document.getElementById("future-definitions").hidden = !e.future;
+  document.getElementById("detail-impact-heading").textContent = e.didYouKnow
+    ? "Did you know?"
+    : (e.future ? "What would changing the system require?" : "What was this intended to address?");
+  document.getElementById("detail-impact").textContent = e.impact.replace(/^(What was this intended to address\?|What are researchers trying to address\?)\s*/, "");
+
+  const src = document.getElementById("detail-source");
+  src.replaceChildren();
+  const link = document.createElement("a");
+  link.href = sourceURLs[e.source];
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Read a supporting source ↗";
+  src.appendChild(link);
+
+  document.getElementById("prev").disabled = i === 0;
+  document.getElementById("next").disabled = i === events.length - 1;
+
+  if (scrollToDetail) {
+    detail.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "nearest"
+    });
+  }
+}
+
+document.getElementById("prev").addEventListener("click", () => selectEvent(Math.max(0, current - 1), true));
+document.getElementById("next").addEventListener("click", () => selectEvent(Math.min(events.length - 1, current + 1), true));
+selectEvent(0, false);
+</script>
+</body>
+</html>
